@@ -45,7 +45,8 @@
         {% endblock %}
 
         {% block content %}
-        <article class="terms-article">
+        {% block content %}
+        <article class="terms-page">
             <header class="terms-header">
                 <h1>Terms and Conditions</h1>
             </header>
@@ -125,8 +126,8 @@
                 <hr>
                 <p>&copy; 2026 Spendly. All rights reserved.</p>
                 <nav class="legal-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="/terms">Terms and Conditions</a>
+                    <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+                    <a href="{{ url_for('terms') }}">Terms and Conditions</a>
                 </nav>
             </footer>
         </article>
