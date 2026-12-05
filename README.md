@@ -1,32 +1,39 @@
-# Project Name
+# Expense Tracker
 
-This is a new project repository.
+This is an expense tracking application built with React and Firebase.
+
+## Features
+- Add expenses
+- View expense history
+- Categorize expenses
+- Filter by date range
+- Export to CSV
+
+## Technologies Used
+- React.js
+- Firebase (Firestore)
+- Material UI
+- Chart.js for visualizations
 
 ## Getting Started
 
-These instructions will get you a copy of the project up and running on your local machine.
-
 ### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
 
-What things you need to install the software and how to install them.
+### Installation
+1. Clone the repository
+2. Run `npm install` or `yarn install`
+3. Create a Firebase project and add your config to `.env.local`
+4. Run `npm start` or `yarn start`
 
-### Installing
+## Project Structure
+- `src/` - Source code
+  - `components/` - React components
+  - `pages/` - Page components
+  - `services/` - Firebase services
+  - `utils/` - Utility functions
+- `public/` - Static assets
 
-A step by step series of examples that tell you how to get a development env running.
-
-## Built With
-
-* [Example Framework] - The web framework used
-* [Example Library] - The library used
-
-## Authors
-
-* **Your Name** - *Initial work*
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE.md file for details.
-
-## Acknowledgments
-
-* Hat tip to anyone whose code was used
+## Development
+This project was bootstrapped with Create React App.

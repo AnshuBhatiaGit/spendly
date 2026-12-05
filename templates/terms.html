@@ -1,29 +1,139 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms and Conditions - Spendly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
 
-{% block title %}Terms and Conditions — Spendly{% endblock %}
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{{ url_for('landing') }}" class="nav-brand">
+                <span class="brand-icon">◈</span>
+                <span class="brand-name">Spendly</span>
+            </a>
+            <div class="nav-links">
+                {% if session.user_id %}
+                <a href="{{ url_for('analytics') }}" class="{{ 'nav-link-active' if request.endpoint == 'analytics' else '' }}">Analytics</a>
+                <a href="{{ url_for('profile') }}" class="{{ 'nav-link-active' if request.endpoint == 'profile' else '' }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Sign out</a>
+                {% else %}
+                <a href="{{ url_for('login') }}">Sign in</a>
+                <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
 
-{% block content %}
+    <main class="main-content">
+        {% block flash %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+          <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endwith %}
+        {% endblock %}
 
-<section class="terms-page">
-    <div class="terms-inner">
-        <h1>Terms and Conditions</h1>
-        <p class="terms-updated">Last updated: March 25, 2026</p>
+        {% block content %}
+        <article class="terms-article">
+            <header class="terms-header">
+                <h1>Terms and Conditions</h1>
+            </header>
 
-        <h2>1. Acceptance of Terms</h2>
-        <p>By accessing or using Spendly, you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use the service.</p>
+            <section class="terms-section">
+                <h2>Effective Date</h2>
+                <p>This version of the Terms and Conditions is effective as of December 5, 2026.</p>
+            </section>
 
-        <h2>2. Use of Service</h2>
-        <p>Spendly is a personal expense tracking tool intended for individual use. You agree to use the service only for lawful purposes and in a manner that does not infringe the rights of others. You are responsible for maintaining the confidentiality of your account credentials.</p>
+            <section class="terms-section">
+                <h2>1. Introduction</h2>
+                <p>Welcome to Spendly, a lightweight personal expense tracking application built with Flask and SQLite. These Terms and Conditions ("Terms") govern your use of the Spendly service.</p>
 
-        <h2>3. User Data</h2>
-        <p>The expense data you enter into Spendly is yours. We do not sell or share your personal financial data with third parties. You can delete your account and associated data at any time. We take reasonable steps to protect your data, but we cannot guarantee absolute security.</p>
+                <p>By accessing or using Spendly, you accept that you have read these Terms and will comply with all of them.</p>
+            </section>
 
-        <h2>4. Limitations of Liability</h2>
-        <p>Spendly is provided "as is" without warranties of any kind. We are not liable for any inaccuracies in expense tracking, data loss, or any financial decisions you make based on information displayed in the app. Your use of the service is at your own risk.</p>
+            <section class="terms-section">
+                <h2>2. Use of Service</h2>
+                <p>You agree to use Spendly in accordance with these terms:</p>
+                <ul>
+                    <li>You are responsible for your own actions when using the service</li>
+                    <li>You will not attempt to interfere with or damage the integrity, performance, or functionality of Spendly or any underlying system or network</li>
+                    <li>You agree not to use automated means (e.g., bots, scrapers) to collect or copy content from this site without permission</li>
+                </ul>
+            </section>
 
-        <h2>5. Changes to Terms</h2>
-        <p>We may update these Terms and Conditions from time to time. Continued use of Spendly after changes are posted constitutes your acceptance of the revised terms. We encourage you to review this page periodically.</p>
-    </div>
-</section>
+            <section class="terms-section">
+                <h2>3. Accuracy of Information</h2>
+                <p>You agree to use reasonable efforts to maintain the accuracy and integrity of any data you enter into Spendly. You will be responsible for:</p>
+                <ul>
+                    <li>Ensuring expense entries reflect actual spending patterns</li>
+                    <li>Maintaining accurate records of your financial transactions</li>
+                    <li>Closing accounts properly when no longer using the service</li>
+                </ul>
+            </section>
 
-{% endblock %}
+            <section class="terms-section">
+                <h2>4. Third-Party Links</h2>
+                <p>Spendly may contain links to third-party websites or services. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party sites or services.</p>
+            </section>
+
+            <section class="terms-section">
+                <h2>5. Links to External Sites</h2>
+                <p>Spendly may contain links to resources owned and operated by third parties. We encourage you to read the terms and conditions of any site you visit.</p>
+            </section>
+
+            <section class="terms-section">
+                <h2>6. Trademarks</h2>
+                <p>The names, logos, and other trademarks of Spendly are the sole intellectual property of Spendly. Use of these names, logos, or symbols on a website without express permission is strictly prohibited.</p>
+            </section>
+
+            <section class="terms-section">
+                <h2>7. Comments, Posts, Forums</h2>
+                <p>If you post content through Spendly, you agree to:</p>
+                <ul>
+                    <li>Abide by these Terms and Conditions</li>
+                    <li>Own your content or have rights via third-party license</li>
+                    <li>Warrant that your content doesn't infringe others' rights</li>
+                    <li>Indemnify and hold us harmless from any claims related to your posts</li>
+                </ul>
+            </section>
+
+            <section class="terms-section">
+                <h2>8. Changes to Terms</h2>
+                <p>We may modify these terms at any time. We'll post any changes on this page, and it's your responsibility to periodically review the terms.</p>
+            </section>
+
+            <section class="terms-section">
+                <h2>9. Contact Us</h2>
+                <p>If you have any questions about these Terms and Conditions, please contact us at:</p>
+                <ul>
+                    <li><strong>Email:</strong> support@spendly.app</li>
+                </ul>
+            </section>
+
+            <footer class="terms-footer">
+                <hr>
+                <p>&copy; 2026 Spendly. All rights reserved.</p>
+                <nav class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="/terms">Terms and Conditions</a>
+                </nav>
+            </footer>
+        </article>
+        {% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

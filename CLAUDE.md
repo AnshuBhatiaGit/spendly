@@ -115,3 +115,13 @@ pytest -s
 - **`database/db.py` is currently empty** — do not assume helpers exist until the step that implements them
 - **FK enforcement is manual** — SQLite foreign keys are off by default; `get_db()` must run `PRAGMA foreign_keys = ON` on every connection
 - The app runs on **port 5001**, not the Flask default 5000 — don't change this
+
+## Working Directory Rules
+
+- Always use the current working directory.
+- Prefer relative paths when using Read, Edit, and Write tools.
+- Never construct absolute paths manually.
+- The correct project directory is:
+  /Users/anshubhatia/Documents/CampusX/Claude Code/Expense-Tracker
+- Always preserve the exact macOS username: anshubhatia.
+- Quote paths containing spaces in Bash commands.
